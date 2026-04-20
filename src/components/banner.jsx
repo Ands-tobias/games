@@ -36,17 +36,21 @@ export default function Banner() {
 
   return (
     <>
-      <div className="relative min-h-[420px] w-full overflow-hidden rounded-2xl md:min-h-[520px]">
+      <div className="relative min-h-[420px] w-full overflow-hidden rounded-2xl md:min-h-[520px] border-2 border-purple-500/30 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
         <div
-          className="absolute inset-0 bg-[url(/banner.jpeg)] bg-cover bg-center"
+          className="absolute inset-0 bg-[url(/banner.jpeg)] bg-cover bg-center transition-transform duration-[10s] hover:scale-105"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-linear-to-r from-black/90 via-black/55 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"
           aria-hidden
         />
+        {/* Adicionando um efeito de scanline típico de telas CRT de arcade */}
+        <div 
+          className="absolute inset-0 opacity-10 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%]"
+        />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-5 h-36 rounded-b-2xl "
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-5 h-36 rounded-b-2xl bg-gradient-to-t from-[#050505] to-transparent"
           aria-hidden
         />
 
@@ -54,27 +58,29 @@ export default function Banner() {
           
 
           <div className="space-y-0">
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">
-              RETRO GAMES
+            <h1 className="text-5xl font-black leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-400 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] md:text-6xl lg:text-7xl">
+              RETRO <span className="text-purple-400 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]">ARCADE</span>
             </h1>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-cyan-400 md:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-black leading-tight tracking-widest text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)] md:text-5xl lg:text-5xl mt-2">
               ANDS
             </h1>
           </div>
 
-          <p className="max-w-xl text-sm leading-relaxed text-zinc-300 md:text-base">
+          <p className="max-w-xl text-base leading-relaxed text-zinc-300 font-medium md:text-lg drop-shadow-md">
           Reviva os clássicos, um pixel de cada vez.<br/>
-         Insira a ficha e comece sua aventura.
+          <span className="text-purple-300 font-mono tracking-widest text-sm uppercase mt-2 block animate-pulse">Insira a ficha e comece sua aventura...</span>
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap gap-4 pt-4">
            
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className=" cursor-pointer rounded-lg border border-white/20 bg-black/45 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-black/60"
+              className="group cursor-pointer rounded-lg border-2 border-cyan-400 bg-cyan-900/30 px-8 py-3 text-sm font-black tracking-widest text-cyan-300 backdrop-blur-sm transition-all hover:bg-cyan-400 hover:text-black hover:shadow-[0_0_20px_rgba(34,211,238,0.6)] hover:-translate-y-1"
             >
-              DETALHES
+              <span className="flex items-center gap-2">
+                DETALHES
+              </span>
             </button>
           </div>
         </div>
@@ -82,12 +88,12 @@ export default function Banner() {
 
       {open && (
         <div
-          className="fixed inset-0 z-100 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
           role="presentation"
         >
           <button
             type="button"
-            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/80 backdrop-blur-md"
             aria-label="Fechar modal"
             onClick={() => setOpen(false)}
           />
@@ -95,23 +101,23 @@ export default function Banner() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative z-10 w-full max-w-lg rounded-xl border border-zinc-700 bg-zinc-900 p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-lg rounded-xl border-2 border-purple-500/50 bg-black p-8 shadow-[0_0_40px_rgba(168,85,247,0.3)]"
           >
-            <div className="mb-4 flex items-start justify-between gap-4">
+            <div className="mb-6 flex items-start justify-between gap-4 border-b border-purple-500/30 pb-4">
               <h2
                 id={titleId}
-                className="text-lg font-semibold text-white"
+                className="text-xl font-black tracking-widest text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"
               >
-                Sobre o projeto
+                SOBRE O PROJETO
               </h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-lg p-1 text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
+                className="rounded-lg p-1 text-zinc-500 transition hover:bg-purple-900/50 hover:text-purple-300"
                 aria-label="Fechar"
               >
                 <svg
-                  className="h-5 w-5"
+                  className="h-6 w-6"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -125,13 +131,13 @@ export default function Banner() {
                 </svg>
               </button>
             </div>
-            <p className="text-sm leading-relaxed text-zinc-300">{MODAL_TEXT}</p>
+            <p className="text-base leading-relaxed text-zinc-300 font-medium">{MODAL_TEXT}</p>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="mt-6 w-full rounded-lg bg-cyan-500/20 py-2.5 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/30"
+              className="mt-8 w-full rounded-lg bg-purple-600/20 border border-purple-500/50 py-3 text-sm font-bold tracking-widest text-purple-300 transition-all hover:bg-purple-500/40 hover:text-white hover:shadow-[0_0_15px_rgba(168,85,247,0.4)]"
             >
-              Fechar
+              FECHAR
             </button>
           </div>
         </div>

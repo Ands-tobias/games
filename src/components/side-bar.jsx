@@ -125,25 +125,36 @@ const NAV_ITEMS = [
 export default function Sidebar() {
   return (
     <aside
-      className="fixed pl-10 top-20 left-0 z-10 flex h-[calc(100vh-5rem)] w-64 flex-col bg-[#161616] px-4 py-6 text-white"
+      className="fixed top-20 left-0 z-10 flex h-[calc(100vh-5rem)] w-64 flex-col bg-[#161616] px-4 py-6 text-white"
       aria-label="Categorias de jogos"
     >
-      <header className="mb-8 py-6 border-b border-zinc-800/80 pb-5">
+      <header className="mb-6 border-b border-zinc-800/80 pb-5">
         <h2 className="text-sm font-bold uppercase tracking-wide text-cyan-400">
           CATEGORIES
         </h2>
       </header>
 
+      {/* MENU */}
       <nav className="flex flex-col gap-1">
         {NAV_ITEMS.map(({ id, label, href, Icon }) => (
+          <div key={id}>
             <a
-              key={id}
               href={href}
               className="flex items-center gap-3 rounded-r-md border-l-4 border-transparent py-3 pl-3 pr-2 font-bold tracking-wide text-zinc-400 transition-colors hover:border-red-500 hover:bg-red-900/20 hover:text-red-400"
             >
               <Icon className="shrink-0" />
               <span>{label}</span>
             </a>
+            {id === "rpg" && (
+              <div className="my-3 flex justify-center px-2">
+                <img
+                  src="/sonic.png?v=1"
+                  alt="Sonic"
+                  className="block w-28 h-auto object-contain drop-shadow-lg"
+                />
+              </div>
+            )}
+          </div>
         ))}
       </nav>
     </aside>
