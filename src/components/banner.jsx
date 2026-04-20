@@ -38,7 +38,7 @@ export default function Banner() {
     <>
       <div className="relative min-h-[420px] w-full overflow-hidden rounded-2xl md:min-h-[520px] border-2 border-purple-500/30 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
         <div
-          className="absolute inset-0 bg-[url(/banner.jpeg)] bg-cover bg-center transition-transform duration-[10s] hover:scale-105"
+          className="absolute inset-0 bg-[url(/bg.jpg)] bg-cover bg-center transition-transform duration-[10s] hover:scale-105"
           aria-hidden
         />
         <div

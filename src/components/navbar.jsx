@@ -7,7 +7,7 @@ export default function Navbar({ value, onChange, suggestions = [], onSuggestion
        <img src="/logo.png" alt="logo" className="h-20 w-40 inline mr-1 object-contain" />
       </div>
 
-      <div className="flex content-center items-center gap-8">
+      <div className="flex content-center items-center gap-6">
         <button 
           onClick={() => onSelectConsole('all')} 
           className={`transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.8)] ${activeConsole === 'all' ? 'scale-110 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]' : 'opacity-60 hover:opacity-100'}`}
@@ -16,37 +16,31 @@ export default function Navbar({ value, onChange, suggestions = [], onSuggestion
           <span className="font-black text-xl italic tracking-tighter text-purple-400 drop-shadow-[0_0_5px_rgba(168,85,247,0.8)]">ALL GAMES</span>
         </button>
         <button 
-          onClick={() => onSelectConsole('neogeo')} 
-          className={`transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.8)] ${activeConsole === 'neogeo' ? 'scale-110 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]' : 'opacity-60 hover:opacity-100'}`}
-        >
-         <img src="/neo.png" alt="neoGeot" className="h-12 w-22 inline" />
-        </button>
-        <button 
           onClick={() => onSelectConsole('snes')} 
           className={`transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.8)] ${activeConsole === 'snes' ? 'scale-110 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]' : 'opacity-60 hover:opacity-100'}`}
         >
-          <img src="/nintendo.png" alt="Nintendo" className="h-8 w-28 inline" />
+          <span className="font-black text-xl italic tracking-tighter text-zinc-300 drop-shadow-[0_0_5px_rgba(212,212,216,0.8)]">SUPER NINTENDO</span>
         </button>
         <button 
           onClick={() => onSelectConsole('megadrive')} 
           className={`transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.8)] ${activeConsole === 'megadrive' ? 'scale-110 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]' : 'opacity-60 hover:opacity-100'}`}
           title="Mega Drive / Genesis"
         >
-          <img src="/sega.png" alt="Sega Mega Drive" className="h-8 w-28 inline" />
+          <span className="font-black text-xl italic tracking-tighter text-blue-400 drop-shadow-[0_0_5px_rgba(96,165,250,0.8)]">MEGA DRIVE</span>
         </button>
         <button 
           onClick={() => onSelectConsole('mastersystem')} 
           className={`transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.8)] ${activeConsole === 'mastersystem' ? 'scale-110 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]' : 'opacity-60 hover:opacity-100'}`}
           title="Master System"
         >
-          <span className="font-black text-xl italic tracking-tighter text-blue-500 drop-shadow-[0_0_5px_rgba(59,130,246,0.8)]">MASTER SYSTEM</span>
+          <span className="font-black text-xl italic tracking-tighter text-blue-600 drop-shadow-[0_0_5px_rgba(37,99,235,0.8)]">MASTER SYSTEM</span>
         </button>
         <button 
           onClick={() => onSelectConsole('gbc')} 
           className={`transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_15px_rgba(34,211,238,0.8)] ${activeConsole === 'gbc' ? 'scale-110 drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]' : 'opacity-60 hover:opacity-100'}`}
           title="Gameboy Color"
         >
-          <img src="/gba.png" alt="GBA" className="h-8 w-auto inline" />
+          <span className="font-black text-xl italic tracking-tighter text-fuchsia-500 drop-shadow-[0_0_5px_rgba(217,70,239,0.8)]">GAMEBOY COLOR</span>
         </button>
       </div>
 

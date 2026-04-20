@@ -46,12 +46,6 @@ function App() {
       platform: 'gbc',
       core: 'gambatte',
       title: 'GAMEBOY COLOR'
-    },
-    neogeo: {
-      games: [], // Pode ser adicionado futuramente
-      platform: 'neogeo',
-      core: 'fbneo',
-      title: 'NEO GEO'
     }
   }
 

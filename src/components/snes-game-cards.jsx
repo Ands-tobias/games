@@ -99,7 +99,7 @@ function GameCard({ game, list, onPlay }) {
 
   if (list) {
     return (
-      <article className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 transition-all duration-300 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:-translate-y-1 sm:flex-row">
+      <article className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 cursor-pointer transition-all duration-300 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:-translate-y-1 sm:flex-row">
         {imageBlock}
         <div className="flex min-w-0 flex-1 flex-col">
           {description}
@@ -110,7 +110,7 @@ function GameCard({ game, list, onPlay }) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 transition-all duration-300 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:-translate-y-1">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 cursor-pointer transition-all duration-300 hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:-translate-y-1">
       {imageBlock}
       <div className="flex min-h-0 flex-1 flex-col border-t border-zinc-900">
         {description}
@@ -123,6 +123,7 @@ function GameCard({ game, list, onPlay }) {
 export default function GameCards({ searchTerm = "", games = [], platform = "snes", core = "snes9x", title = "GAMES" }) {
   const [view, setView] = useState("grid");
   const [selectedGenre, setSelectedGenre] = useState(null);
+
   const [emulatorGame, setEmulatorGame] = useState(null);
   const [romStatus, setRomStatus] = useState("");
   const [romError, setRomError] = useState("");
@@ -131,6 +132,12 @@ export default function GameCards({ searchTerm = "", games = [], platform = "sne
   const [emulatorStatus, setEmulatorStatus] = useState("fechado");
   const gameContainerRef = useRef(null);
 
+  // Reset page when search or genre changes
+  // Removemos a paginação
+  useEffect(() => {
+    // nothing to reset
+  }, [searchTerm, selectedGenre, games]);
+
   // Filtrar games baseado em searchTerm e selectedGenre
   const filteredGames = games.filter((game) => {
     const matchesSearch = game.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -138,6 +145,8 @@ export default function GameCards({ searchTerm = "", games = [], platform = "sne
     const matchesGenre = selectedGenre === null || game.genre === selectedGenre;
     return matchesSearch && matchesGenre;
   });
+
+
 
   const openEmulator = async (game) => {
     setEmulatorGame(game);
@@ -318,6 +327,8 @@ export default function GameCards({ searchTerm = "", games = [], platform = "sne
           ))}
         </div>
 
+
+
         {filteredGames.length === 0 && (
           <div className="text-center py-16 border-2 border-dashed border-zinc-800 rounded-2xl mx-auto max-w-[calc(100vw-22rem)]">
             <p className="text-purple-400 font-mono tracking-widest text-lg drop-shadow-[0_0_5px_rgba(168,85,247,0.5)]">GAME NOT FOUND</p>
@@ -339,7 +350,10 @@ export default function GameCards({ searchTerm = "", games = [], platform = "sne
                     FULLSCREEN
                   </button>
                   <button
-                    onClick={closeEmulator}
+                    onClick={() => {
+                      closeEmulator();
+                      window.location.reload();
+                    }}
                     className="rounded-lg border border-purple-500/50 bg-purple-500/10 px-4 py-2 text-sm font-bold tracking-widest text-purple-400 transition hover:bg-purple-500/30 hover:shadow-[0_0_15px_rgba(168,85,247,0.4)]"
                   >
                     FECHAR
